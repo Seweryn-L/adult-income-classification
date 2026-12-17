@@ -1,29 +1,29 @@
-# Klasyfikacja dochodu: Adult Census Income
+# Income Classification: Adult Census Income
 
-Projekt z przedmiotu **Metody Uczenia Maszynowego** (WAT, WCY). Predykcja, czy roczny dochód osoby przekracza 50 tys. USD, na podstawie danych ze spisu ludności USA. Projekt bada, jak wybór metryki optymalizacji hiperparametrów (`f1` vs `precision`) wpływa na kompromis precision–recall.
+**Machine Learning Methods** course project (Military University of Technology, Faculty of Cybernetics). Predicting whether a person's annual income exceeds $50K based on US census data. The project examines how the choice of the hyperparameter optimization metric (`f1` vs `precision`) affects the precision–recall trade-off.
 
-## Dane
+## Data
 
-[Adult Census Income](https://www.kaggle.com/datasets/uciml/adult-census-income) (UCI / Kaggle), plik `data/adult.csv`.
+[Adult Census Income](https://www.kaggle.com/datasets/uciml/adult-census-income) (UCI / Kaggle), file `data/adult.csv`.
 
-- ok. 32,5 tys. rekordów, klasy ~76% / ~24%
-- braki oznaczone `?` (workclass, occupation, native.country)
+- ~32.5k records, class balance ~76% / ~24%
+- missing values marked as `?` (workclass, occupation, native.country)
 
-## Metodyka
+## Methodology
 
-- 3 modele drzewiaste: `DecisionTreeClassifier`, `RandomForestClassifier`, `XGBClassifier`
-- 4 warianty preprocessingu: `baseline`, `missing_cat`, `target_enc`, `full`
-- `GridSearchCV` uruchamiany osobno dla metryk `f1` i `precision` (12 kombinacji wariant × model w każdym eksperymencie)
-- wyniki przeszukiwania są zapisywane w `data/gridsearch_results*.json`, więc kolejne uruchomienia wczytują gotowe kombinacje
+- 3 tree-based models: `DecisionTreeClassifier`, `RandomForestClassifier`, `XGBClassifier`
+- 4 preprocessing variants: `baseline`, `missing_cat`, `target_enc`, `full`
+- `GridSearchCV` run separately for the `f1` and `precision` metrics (12 variant × model combinations per experiment)
+- search results are saved to `data/gridsearch_results*.json`, so subsequent runs load completed combinations
 
-## Najważniejsze wnioski
+## Key findings
 
-1. Kompromis precision–recall wynika bezpośrednio z wyboru metryki optymalizacji: `precision` zmniejsza liczbę fałszywych alarmów kosztem przeoczeń.
-2. Przy optymalizacji pod `f1` najlepszy jest XGBoost, pod `precision` RandomForest.
-3. Wariant preprocessingu ma drugorzędne znaczenie; niewielką korzyść daje `target_enc` (TargetEncoder dla `native.country`).
-4. ROC-AUC jest stabilne między eksperymentami, różnice pojawiają się dopiero przy progowaniu.
+1. The precision–recall trade-off follows directly from the optimization metric: optimizing for `precision` reduces false alarms at the cost of more missed positives.
+2. XGBoost performs best when optimizing for `f1`, RandomForest when optimizing for `precision`.
+3. The preprocessing variant matters less than the model and metric; `target_enc` (TargetEncoder for `native.country`) gives a small gain.
+4. ROC-AUC is stable across experiments; differences only appear once probabilities are thresholded.
 
-## Uruchomienie
+## How to run
 
 ```bash
 python -m venv .venv
@@ -32,15 +32,15 @@ pip install -r requirements.txt
 jupyter notebook MUMa_projekt.ipynb
 ```
 
-Flaga `QUICK_MODE=True` w pierwszej sekcji notebooka włącza okrojone siatki hiperparametrów do szybkiego przebiegu.
+Setting `QUICK_MODE=True` in the first section of the notebook uses reduced hyperparameter grids for a quick run.
 
-## Pliki
+## Files
 
-- `MUMa_projekt.ipynb` – notebook z całym projektem
-- `data/` – dane i zapisane wyniki GridSearchCV
-- `docs/Sprawozdanie_MUMa_Projekt.pdf` – sprawozdanie
-- `docs/Prezentacja_MUMa_Projekt.pptx` – prezentacja
+- `MUMa_projekt.ipynb` – notebook with the whole project (in Polish)
+- `data/` – data and saved GridSearchCV results
+- `docs/Sprawozdanie_MUMa_Projekt.pdf` – project report (in Polish)
+- `docs/Prezentacja_MUMa_Projekt.pptx` – presentation (in Polish)
 
-## Autor
+## Author
 
 Seweryn Lipski
